@@ -1,0 +1,37 @@
+<!-- @dsCard group="Colors" viewport="700x160" name="The Ice Ramp" subtitle="Cool near-white neutrals. Slide Ice (#B8CCDA) is the primary slide surface." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-mono); background: var(--white); }
+  .row { display: flex; }
+  .sw  { flex: 1; height: 160px; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; box-sizing: border-box; color: var(--navy); border-right: 1px solid rgba(47,61,72,0.08); }
+  .sw:last-child { border-right: 0; }
+  .name { font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .hex  { font-size: 11px; margin-top: 2px; opacity: 0.55; }
+  .tag  { font-size: 9px; letter-spacing: var(--tracking-label); text-transform: uppercase; margin-top: 4px; color: var(--red); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw" style="background: var(--white-ice); border: 1px solid var(--border);">
+      <span class="name">White Ice</span><span class="hex">#FAFAFB</span>
+    </div>
+    <div class="sw" style="background: var(--light-blue-ice);">
+      <span class="name">Light Blue Ice</span><span class="hex">#EEF3F6</span>
+    </div>
+    <div class="sw" style="background: var(--blue-ice);">
+      <span class="name">Blue Ice</span><span class="hex">#E1EAED</span>
+    </div>
+    <div class="sw" style="background: var(--dark-blue-ice);">
+      <span class="name">Dark Blue Ice</span><span class="hex">#CDDDE6</span>
+    </div>
+    <div class="sw" style="background: var(--slide-ice);">
+      <span class="name">Slide Ice</span><span class="hex">#B8CCDA</span>
+      <span class="tag">Slide surface</span>
+    </div>
+  </div>
+</body>
+</html>

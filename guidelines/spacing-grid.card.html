@@ -1,0 +1,50 @@
+<!-- @dsCard group="Spacing" viewport="700x240" name="Column grid — 1920×1440" subtitle="12 cols · 48px margin · 24px gutter · 130px col width" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-mono); background: var(--white-ice); color: var(--navy); padding: 22px 28px; box-sizing: border-box; }
+  .label { font-size: 10px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+
+  /* Scaled-down canvas preview: 1920×1440 → 644×483 (scale 0.3354) */
+  .canvas { position: relative; width: 644px; height: 128px; overflow: hidden; background: var(--blue-ice); margin-bottom: 10px; }
+  .margin { position: absolute; top: 0; bottom: 0; background: rgba(255,55,28,0.10); }
+  .margin-l { left: 0; width: 16px; }   /* 48 × 0.3354 ≈ 16px */
+  .margin-r { right: 0; width: 16px; }
+  .cols { position: absolute; top: 0; bottom: 0; left: 16px; right: 16px;
+          display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; } /* 24×0.3354 ≈ 8px */
+  .col { background: rgba(47,61,72,0.12); }
+  .spine { position: absolute; top: 0; bottom: 0; left: 16px; margin-left: calc(8 * (43.5px + 8px) - 4px); width: 2px; background: var(--red); opacity: 0.6; }
+  /* col block = (644 - 32 - 88) / 12 = 43.5px */
+
+  .specs { display: flex; gap: 32px; }
+  .spec { font-size: 10px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); }
+  .spec strong { color: var(--navy); }
+  .rule { font-size: 10px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-faint); margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+</style>
+</head>
+<body>
+  <div class="label">HIVE SLIDE GRID — 1920 × 1080PX</div>
+  <div class="canvas">
+    <div class="margin margin-l"></div>
+    <div class="margin margin-r"></div>
+    <div class="cols">
+      <div class="col"></div><div class="col"></div><div class="col"></div>
+      <div class="col"></div><div class="col"></div><div class="col"></div>
+      <div class="col"></div><div class="col"></div><div class="col"></div>
+      <div class="col"></div><div class="col"></div><div class="col"></div>
+    </div>
+    <div class="spine"></div>
+  </div>
+  <div class="specs">
+    <span class="spec">Canvas <strong>1920 × 1080px (16:9)</strong></span>
+    <span class="spec">Columns <strong>12</strong></span>
+    <span class="spec">Column width <strong>130px</strong></span>
+    <span class="spec">Margin <strong>48px</strong></span>
+    <span class="spec">Gutter <strong>24px</strong></span>
+  </div>
+  <div class="rule">Spine at col 8–9 boundary (62%). Tokens: --margin-page: 48px · --gutter: 24px · --col-width: 130px</div>
+</body>
+</html>

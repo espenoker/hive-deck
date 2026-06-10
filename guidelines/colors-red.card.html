@@ -1,0 +1,38 @@
+<!-- @dsCard group="Colors" viewport="700x160" name="Hive Red — light surfaces only" subtitle="Bright Red C · labels, markers, focus ring. Never on dark backgrounds." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-mono); background: var(--white); display: flex; }
+  .sw { width: 200px; height: 160px; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; box-sizing: border-box; flex-shrink: 0; }
+  .name { font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .hex  { font-size: 12px; margin-top: 2px; opacity: 0.75; }
+  .usage { flex: 1; padding: 16px 20px; box-sizing: border-box; color: var(--navy); display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; }
+  .yes  { color: var(--red);  letter-spacing: var(--tracking-label); }
+  .no   { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--navy); }
+  .no-label { color: var(--white-ice); letter-spacing: var(--tracking-label); opacity: 0.5; }
+  .no-rule  { color: var(--white-ice); letter-spacing: var(--tracking-label); font-size: 10px; opacity: 0.4; }
+  .strike   { text-decoration: line-through; }
+</style>
+</head>
+<body>
+  <div class="sw" style="background: var(--red); color: var(--white-ice);">
+    <span class="name">Hive Red</span>
+    <span class="hex">#FF371C · 255/55/28</span>
+  </div>
+  <div class="usage">
+    <div>
+      <div class="yes">[INDUSTRIAL MACHINE INTELLIGENCE]</div>
+      <div style="margin-top:6px;color:var(--text-muted)">✓ labels, markers, focus ring — on light surfaces</div>
+    </div>
+    <div class="no">
+      <div>
+        <div class="no-label strike">[INDUSTRIAL MACHINE INTELLIGENCE]</div>
+        <div class="no-rule">✕ never on dark backgrounds</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

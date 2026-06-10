@@ -1,0 +1,1039 @@
+<!-- @template name="HIVE — Slide Layouts" description="Eight production-accurate slide layouts matching the HIVE pitch deck: Front Page, Dark Statement, Problem+Metrics, Comparison Table, Three-Step, Data Table, Proof, Vision/Closing" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HIVE — Slide Layouts</title>
+  <script src="../../slides/deck-stage.js"></script>
+  <script src="./ds-base.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #111; }
+
+    /* ss03 on for all type — both APK Galeria and IBM Plex Mono */
+    deck-stage section, deck-stage section * {
+      font-feature-settings: 'ss03' on;
+    }
+
+    deck-stage section {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: "APK Galeria", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* surfaces */
+    .dark  { background: #2F3D48; color: #FAFAFB; }
+    .ice   { background: #B8CCDA; color: #2F3D48; }
+
+    /* footer — 52px, always at bottom */
+    .ft {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 52px;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+    }
+    .dark .ft { }
+    .ice  .ft { }
+    .ft-custom-dark { }
+    .ft-custom-ice  { }
+
+    .mono { font-family: "IBM Plex Mono", monospace; font-size: 13px;
+            letter-spacing: 0.10em; text-transform: uppercase; }
+    .mono-sm { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+               letter-spacing: 0.10em; text-transform: uppercase; }
+    .red { color: #FF371C; }
+
+    /* hairline */
+    .hl       { height: 1px; }
+    .dark .hl { background: rgba(250,250,251,0.18); }
+    .ice  .hl { background: rgba(47,61,72,0.20); }
+
+    /* full-bleed image */
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%;
+              object-fit: cover; object-position: center; display: block; }
+
+    /* entrance */
+    @media (prefers-reduced-motion: no-preference) {
+      [data-deck-active] .a1 { animation: up .40s cubic-bezier(.2,0,0,1) forwards .00s; }
+      [data-deck-active] .a2 { animation: up .40s cubic-bezier(.2,0,0,1) forwards .08s; }
+      [data-deck-active] .a3 { animation: up .40s cubic-bezier(.2,0,0,1) forwards .16s; }
+      [data-deck-active] .a4 { animation: up .40s cubic-bezier(.2,0,0,1) forwards .24s; }
+      [data-deck-active] .a5 { animation: up .40s cubic-bezier(.2,0,0,1) forwards .32s; }
+    }
+    /* Base state always visible; animation just slides in from below */
+    @keyframes up {
+      from { transform: translateX(-24px); }
+      to   { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+<deck-stage>
+
+
+<!-- ══ 01 FRONT PAGE ══════════════════════════════════════════ -->
+<section data-screen-label="01 Front Page" style="background:#1E2E38;">
+
+  <!-- full-bleed video background -->
+  <video autoplay muted loop playsinline disablepictureinpicture
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+                object-position:center;display:block;z-index:0;">
+    <source src="https://framerusercontent.com/assets/pV3v01MgbbO23Q5J7CPM9qFo.mp4" type="video/mp4">
+  </video>
+  <!-- gradient overlay: darken left for text legibility -->
+  <div style="position:absolute;inset:0;z-index:1;
+    background:linear-gradient(105deg,rgba(30,46,56,0.75) 0%,rgba(30,46,56,0.40) 50%,rgba(30,46,56,0.10) 80%);"></div>
+
+  <!-- huge lockup top-left — logo lockup -->
+  <div style="position:absolute;top:52px;left:52px;z-index:2;">
+    <svg style="height:220px;width:auto;display:block;" width="380" height="75" viewBox="0 0 380 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#fp_lk2_clip)">
+<path d="M191.765 44.2076H157.236V74.9746H142.273V0H157.236V30.7668H191.765V0H206.727V74.9746H191.765V44.2076Z" fill="#FAFAFB" style="fill:#FAFAFB;fill:color(display-p3 0.9804 0.9804 0.9843);fill-opacity:1;"></path>
+<path d="M221.795 0H236.757V74.9746H221.795V0Z" fill="#FAFAFB" style="fill:#FAFAFB;fill:color(display-p3 0.9804 0.9804 0.9843);fill-opacity:1;"></path>
+<path d="M245.02 0H261.342L280.699 58.3835H281.013L300.265 0H315.96L288.128 74.9746H272.747L245.02 0Z" fill="#FAFAFB" style="fill:#FAFAFB;fill:color(display-p3 0.9804 0.9804 0.9843);fill-opacity:1;"></path>
+<path d="M324.126 0H379.895V12.9158H339.088V30.7668H376.861V43.8927H339.088V61.8489H380V74.9746H324.126V0Z" fill="#FAFAFB" style="fill:#FAFAFB;fill:color(display-p3 0.9804 0.9804 0.9843);fill-opacity:1;"></path>
+<path d="M21.9941 30.7658H79.5076V44.2066H21.9941V30.7658Z" fill="#FAFAFB" style="fill:#FAFAFB;fill:color(display-p3 0.9804 0.9804 0.9843);fill-opacity:1;"></path>
+<path d="M0 44.2068L17.6988 74.9714H37.6836V60.3573H21.9964V44.2068" fill="#FAFAFB" style="fill:#FAFAFB;fill:color(display-p3 0.9804 0.9804 0.9843);fill-opacity:1;"></path>
+<path d="M0 30.7665L17.6987 0.00170898H37.6836V14.6158H21.9964V30.7665" fill="#FAFAFB" style="fill:#FAFAFB;fill:color(display-p3 0.9804 0.9804 0.9843);fill-opacity:1;"></path>
+<path d="M101.501 44.2068L83.8022 74.9714H63.8174V60.3573H79.505V44.2068" fill="#FAFAFB" style="fill:#FAFAFB;fill:color(display-p3 0.9804 0.9804 0.9843);fill-opacity:1;"></path>
+<path d="M101.501 30.7665L83.8022 0.00170898H63.8174V14.6158H79.505V30.7665" fill="#FAFAFB" style="fill:#FAFAFB;fill:color(display-p3 0.9804 0.9804 0.9843);fill-opacity:1;"></path>
+</g>
+<defs>
+<clipPath id="fp_lk2_clip">
+<rect width="380" height="75" fill="white" style="fill:white;fill-opacity:1;"></rect>
+</clipPath>
+</defs>
+</svg>
+  </div>
+
+  <!-- tagline bottom-left -->
+  <div class="a2" style="position:absolute;bottom:80px;left:52px;z-index:2;">
+    <p style="font-size:84px;font-weight:400;line-height:1.05;letter-spacing:-0.02em;
+              color:#FAFAFB;">A new era of work.<br>Limitless.</p>
+  </div>
+
+  <!-- footer -->
+  <div class="ft ft-custom-dark" style="position:absolute;z-index:2;">
+    <img src="../../assets/logo-symbol-white.svg" height="24" alt="HIVE">
+    <span class="mono" style="color:#FAFAFB;">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#FAFAFB;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#FAFAFB;">01|13</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 02 DARK STATEMENT ══════════════════════════════════════ -->
+<section class="dark" data-screen-label="02 Dark Statement">
+
+  <!-- headline with inline symbol -->
+  <div style="position:absolute; top:60px; left:52px; right:52px;">
+    <h1 class="a1" style="font-size:88px; font-weight:400; line-height:1.05;
+                           letter-spacing:-0.025em; max-width:1810px;">
+      <img src="../../assets/logo-symbol-white.svg" alt="HIVE"
+           style="height:76px; width:auto; vertical-align:middle;
+                  margin-right:20px; position:relative; top:-6px;">
+      <span style="color:#FAFAFB;">HIVE</span>
+      <span style="color:rgba(250,250,251,0.55);"> is the intelligence platform for physical
+      labour. One operator. Many machines. Any site.
+      At a fraction of the cost per productive hour.</span>
+    </h1>
+  </div>
+
+  <!-- two-col below -->
+  <div class="a2" style="position:absolute; left:52px; right:52px; bottom:80px;">
+    <div class="hl" style="margin-bottom:32px;"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 80px;">
+      <p style="font-size:32px; font-weight:400; color:#FAFAFB;">We are HIVE</p>
+      <p style="font-size:32px; line-height:1.45; color:rgba(250,250,251,0.60);">
+        Founded by engineers and operators<br>with deep roots in heavy industry.</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="ft">
+    <img src="../../assets/logo-symbol-white.svg" height="22" alt="HIVE">
+    <span class="mono" style="color:#FAFAFB;">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#FAFAFB;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#FAFAFB;">02|13</span>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ 03 THE BRAIN IS THE BOTTLENECK ══════════════════════════════════ -->
+<section data-screen-label="03 Brain Bottleneck" style="background:#E1EAED; color:#2F3D48;">
+
+  <!-- outer flex column -->
+  <div style="position:absolute; top:52px; left:52px; right:52px; bottom:104px;
+               display:flex; flex-direction:column; justify-content:space-between;">
+
+    <!-- ① two-col header: headline left, body right -->
+    <div class="a1" style="display:grid; grid-template-columns:1fr 1fr; gap:0 80px; align-items:start;">
+      <h1 style="font-size:80px; font-weight:400; line-height:1.05;
+                 letter-spacing:-0.025em; color:#2F3D48;">
+        Human operation is<br>the bottleneck.
+      </h1>
+      <div style="padding-top:8px;">
+        <p style="font-size:28px; line-height:1.45; color:#4A5C68; margin-bottom:20px;">
+          Physical machines run the world, and every one of them needs a brain to operate it.
+          Today that brain is human: scarce, hard to scale, and stretched thin.
+        </p>
+        <p style="font-size:28px; line-height:1.45; color:#4A5C68;">
+          Multiply the human brain with AI, and the economics flip. Every correction
+          compounds. The cost of industrial work falls immediately, enabling a new
+          industrial productivity revolution.
+        </p>
+      </div>
+    </div>
+
+    <!-- ② infographic: two large cards + arrow + timeline -->
+    <div class="a2">
+
+      <!-- cards row -->
+      <div style="display:grid; grid-template-columns:1fr 64px 1fr; align-items:center; margin-bottom:32px;">
+
+        <!-- TODAY — dark navy -->
+        <div style="background:#2F3D48; padding:36px 44px 32px;">
+          <p class="mono-sm" style="color:rgba(250,250,251,0.50); margin-bottom:20px;">TODAY</p>
+          <p style="font-size:96px; font-weight:400; line-height:1; letter-spacing:-0.03em; color:#FAFAFB;">
+            $40 / hr
+          </p>
+          <p style="font-size:20px; color:rgba(250,250,251,0.50); margin-top:18px;">per machine operator/hour</p>
+        </div>
+
+        <!-- arrow -->
+        <div style="display:flex; justify-content:center; align-items:center;">
+          <span style="font-size:32px; color:#4A5C68; letter-spacing:-0.02em;">→</span>
+        </div>
+
+        <!-- BY 2035 — white ice -->
+        <div style="background:#FAFAFB; padding:36px 44px 32px;">
+          <p class="mono-sm" style="color:#4A5C68; margin-bottom:20px;">BY 2035</p>
+          <p style="font-size:96px; font-weight:400; line-height:1; letter-spacing:-0.03em; color:#2F3D48;">
+            $0.50 / hr
+          </p>
+          <p style="font-size:20px; color:#4A5C68; margin-top:18px;">The cost keeps falling, automatically</p>
+        </div>
+
+      </div>
+
+      <!-- timeline: labels → track → years -->
+      <div>
+        <!-- labels above track -->
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <span class="mono-sm" style="color:#2F3D48;">HUMAN-LED</span>
+          <span class="mono-sm" style="color:#4A5C68;">SILICON SHARE GROWS →</span>
+          <span class="mono-sm" style="color:#2F3D48;">SILICON-LED</span>
+        </div>
+        <!-- track with red progress -->
+        <div style="position:relative; height:3px; background:rgba(47,61,72,0.20); margin-bottom:10px;">
+          <div style="position:absolute; left:0; top:0; width:16.6%; height:100%; background:#FF371C;"></div>
+        </div>
+        <!-- year labels below -->
+        <div style="display:flex; justify-content:space-between;">
+          <span class="mono-sm" style="color:#4A5C68;">2025</span>
+          <span class="mono-sm" style="color:#4A5C68;">2027</span>
+          <span class="mono-sm" style="color:#4A5C68;">2029</span>
+          <span class="mono-sm" style="color:#4A5C68;">2031</span>
+          <span class="mono-sm" style="color:#4A5C68;">2033</span>
+          <span class="mono-sm" style="color:#4A5C68;">2035</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="ft ft-custom-ice" style="position:absolute;">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#2F3D48;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#2F3D48;">03|13</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 04 PROBLEM + METRICS ═══════════════════════════════════ -->
+<section data-screen-label="04 Problem + Metrics" style="background:#E1EAED; color:#2F3D48;">
+
+  <div style="position:absolute; top:52px; left:52px; right:52px; bottom:52px;
+               display:flex; flex-direction:column;">
+
+    <!-- headline — full width -->
+    <h1 class="a1" style="font-size:72px; font-weight:400; line-height:1.05;
+                           letter-spacing:-0.025em; color:#2F3D48;">
+      Manual labour is constrained. Automation is no longer
+      optional. The alternative, hiring more operators, is not viable.
+    </h1>
+
+    <!-- sub-text — left col -->
+    <p class="a2" style="font-size:26px; line-height:1.45; color:#4A5C68;
+                          max-width:440px; margin-top:28px;">
+      Three constraints, all structural,<br>all getting worse. Let's use
+      logistics as an example:
+    </p>
+
+    <div style="flex:1;"></div>
+
+    <!-- 3-col metrics with individual hairlines -->
+    <div class="a3" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 64px;">
+
+      <div style="border-top:1px solid rgba(47,61,72,0.22); padding-top:18px;">
+        <p class="mono-sm" style="color:#4A5C68; margin-bottom:14px;">SUPPLY</p>
+        <p style="font-size:120px; font-weight:400; line-height:1.0;
+                  letter-spacing:-0.04em; color:#2F3D48;">30–50%</p>
+        <p style="font-size:20px; line-height:1.5; color:#4A5C68; margin-top:14px;">
+          Annual operator turnover in EU logistics. Workforce shrinking, aging out faster than replaced. Every rotation re-opens a productivity gap.</p>
+      </div>
+
+      <div style="border-top:1px solid rgba(47,61,72,0.22); padding-top:18px;">
+        <p class="mono-sm" style="color:#4A5C68; margin-bottom:14px;">COST</p>
+        <p style="font-size:120px; font-weight:400; line-height:1.0;
+                  letter-spacing:-0.04em; color:#2F3D48;">~70%</p>
+        <p style="font-size:20px; line-height:1.5; color:#4A5C68; margin-top:14px;">
+          Of a 2-shift forklift's loaded TCO is the operator. Wages up 4–7% per year. Shift premiums, sickness cover and onboarding outpace machine cost.</p>
+      </div>
+
+      <div style="border-top:1px solid rgba(47,61,72,0.22); padding-top:18px;">
+        <p class="mono-sm" style="color:#4A5C68; margin-bottom:14px;">RELIABILITY</p>
+        <p style="font-size:120px; font-weight:400; line-height:1.0;
+                  letter-spacing:-0.04em; color:#2F3D48;">5x</p>
+        <p style="font-size:20px; line-height:1.5; color:#4A5C68; margin-top:14px;">
+          Forklift-operator injury rate vs. the average warehouse role. Shifts go uncovered. Safety incidents block throughput. Iron sits idle 34% of the time.</p>
+      </div>
+
+    </div>
+
+    <!-- summary — spans cols 2–3 -->
+    <div class="a4" style="display:grid; grid-template-columns:1fr 2fr; gap:0 64px; margin-top:36px;">
+      <div></div>
+      <p style="font-size:28px; line-height:1.45; color:#2F3D48;">
+        The labour you can hire isn't enough. The labour you can't hire is what holds you back.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- footer -->
+  <div class="ft" style="position:absolute; left:0; right:0; bottom:0; padding:0 52px;">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#2F3D48;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#2F3D48;">04|13</span>
+    </div>
+  </div>
+</section>
+<!-- ══ 05 COMPARISON TABLE ═══════════════════════════════════ -->
+<section class="ice" data-screen-label="05 Comparison Table">
+
+  <!-- two-col header -->
+  <div style="position:absolute; top:52px; left:52px; right:52px;
+               display:grid; grid-template-columns:3fr 2fr; gap:0 80px;">
+    <h1 class="a1" style="font-size:80px; font-weight:400; line-height:1.05;
+                           letter-spacing:-0.025em; color:#2F3D48;">
+      Today, one operator runs one machine, in one place, at a time.
+    </h1>
+    <p class="a2" style="font-size:30px; line-height:1.5; color:#4A5C68; padding-top:4px;">
+      Physical industries weren't built for a world without workers
+    </p>
+  </div>
+
+  <!-- comparison table -->
+  <div class="a3" style="position:absolute; left:52px; right:52px; bottom:72px;">
+
+    <!-- header row -->
+    <div style="display:grid; grid-template-columns:2fr 80px 2fr;
+                border-top:1px solid rgba(47,61,72,0.22); padding:18px 0;">
+      <span style="font-size:28px; font-weight:400; color:#2F3D48;">Today</span>
+      <span></span>
+      <span style="font-size:28px; font-weight:400; color:#2F3D48;">With Hive</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 80px 2fr;
+                border-top:1px solid rgba(47,61,72,0.14); padding:22px 0; align-items:center;">
+      <span style="font-size:26px; color:#4A5C68;">Operator goes home, machine stops</span>
+      <span style="font-size:22px; color:rgba(47,61,72,0.30); text-align:center;">——→</span>
+      <span style="font-size:26px; color:#2F3D48;">Fleets keep moving</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 80px 2fr;
+                border-top:1px solid rgba(47,61,72,0.14); padding:22px 0; align-items:center;">
+      <span style="font-size:26px; color:#4A5C68;">Shortage of workers = shortage of output</span>
+      <span style="font-size:22px; color:rgba(47,61,72,0.30); text-align:center;">——→</span>
+      <span style="font-size:26px; color:#2F3D48;">Output scales independently</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 80px 2fr;
+                border-top:1px solid rgba(47,61,72,0.14); padding:22px 0; align-items:center;">
+      <span style="font-size:26px; color:#4A5C68;">Skilled labour = bottleneck</span>
+      <span style="font-size:22px; color:rgba(47,61,72,0.30); text-align:center;">——→</span>
+      <span style="font-size:26px; color:#2F3D48;">Skilled labour = multiplier</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 80px 2fr;
+                border-top:1px solid rgba(47,61,72,0.14);
+                border-bottom:1px solid rgba(47,61,72,0.14);
+                padding:22px 0; align-items:center;">
+      <span style="font-size:26px; color:#4A5C68;">Machines work in isolation</span>
+      <span style="font-size:22px; color:rgba(47,61,72,0.30); text-align:center;">——→</span>
+      <span style="font-size:26px; color:#2F3D48;">Machines work as a system</span>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="ft">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#2F3D48;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#2F3D48;">05|13</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 06 THREE-STEP PLATFORM ════════════════════════════════ -->
+<section data-screen-label="06 Three Step" style="background:#EEF3F6; color:#2F3D48;">
+
+  <!-- header -->
+  <div style="position:absolute; top:52px; left:52px; right:52px;">
+    <h1 class="a1" style="font-size:80px; font-weight:400; line-height:1.0;
+                           letter-spacing:-0.025em; color:#2F3D48; margin-bottom:20px;">
+      Hive Intelligence Platform
+    </h1>
+    <p class="a2" style="font-size:28px; line-height:1.5; color:#4A5C68; max-width:440px;">
+      HIVE's silicon brain retrofits the industrial fleet you already run.
+      And every hour it runs, it runs better.
+    </p>
+  </div>
+
+  <!-- three columns -->
+  <div class="a3" style="position:absolute; left:52px; right:52px; bottom:72px; top:300px;
+                          display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 48px;">
+
+    <!-- col 1 -->
+    <div style="display:flex; flex-direction:column; border-top:1px solid rgba(47,61,72,0.20); padding-top:24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:auto;">
+        <span class="mono-sm" style="color:#4A5C68;">ANY MACHINE IN YOUR FLEET</span>
+        <span style="font-size:24px; color:#2F3D48;">→</span>
+      </div>
+      <div style="flex:1;overflow:hidden;margin:24px -0px;">
+        <img src="../../assets/img/machine.png" alt=""
+             style="width:100%;height:200px;object-fit:cover;object-position:right center;
+                    opacity:0.80;filter:grayscale(15%) saturate(0.8);">
+      </div>
+      <p class="mono-sm" style="color:#4A5C68;line-height:1.7;">EXCAVATORS, WHEEL LOADERS,<br>FORKLIFTS, HAULERS</p>
+    </div>
+
+    <!-- col 2 -->
+    <div style="display:flex; flex-direction:column; border-top:1px solid rgba(47,61,72,0.20); padding-top:24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:auto;">
+        <span class="mono-sm" style="color:#4A5C68;">INSTALL THE HIVE AI MODULE</span>
+        <span style="font-size:24px; color:#2F3D48;">→</span>
+      </div>
+      <div style="flex:1;overflow:hidden;margin:24px 0;position:relative;">
+        <img src="../../assets/img/fleet.png" alt=""
+             style="width:100%;height:200px;object-fit:cover;object-position:center 25%;
+                    opacity:0.80;filter:grayscale(15%) saturate(0.8);">
+        <div style="position:absolute;top:50%;left:50%;width:12px;height:12px;
+                    background:#FF371C;transform:translate(-50%,-50%);"></div>
+      </div>
+      <p class="mono-sm" style="color:#4A5C68;line-height:1.7;">HARDWARE RETROFIT,<br>NO REPLACEMENT NEEDED</p>
+    </div>
+
+    <!-- col 3 -->
+    <div style="display:flex; flex-direction:column; border-top:1px solid rgba(47,61,72,0.20); padding-top:24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:auto;">
+        <span class="mono-sm" style="color:#4A5C68;">HIVE INTELLIGENCE PLATFORM</span>
+        <img src="../../assets/logo-symbol-navy.svg" alt="" style="height:18px; opacity:0.5;">
+      </div>
+      <div style="flex:1;overflow:hidden;margin:24px 0;">
+        <img src="../../assets/img/control-room.png" alt=""
+             style="width:100%;height:200px;object-fit:cover;object-position:center;
+                    opacity:0.80;filter:grayscale(15%) saturate(0.8);">
+      </div>
+      <p class="mono-sm" style="color:#4A5C68;line-height:1.7;">SHARED AWARENESS, SHARED INTELLIGENCE,<br>COORDINATED AS ONE SYSTEM</p>
+    </div>
+
+  </div>
+
+  <!-- footer -->
+  <div class="ft ft-custom-ice" style="position:absolute;z-index:2;">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#2F3D48;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#2F3D48;">06|13</span>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ 07 ODIN OVERVIEW ══════════════════════════════════ -->
+<section data-screen-label="07 ODIN Overview" style="background:#E1EAED; color:#2F3D48;">
+
+  <div style="position:absolute; top:52px; left:52px; right:52px; bottom:52px;
+               display:flex; flex-direction:column; justify-content:space-between;">
+
+    <div>
+      <div class="a1" style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+        <span style="width:36px; height:2px; background:#2F3D48; flex-shrink:0;"></span>
+        <span class="mono-sm" style="color:#2F3D48;">ODIN · OVERVIEW</span>
+      </div>
+      <h1 class="a2" style="font-size:72px; font-weight:400; line-height:1.05;
+                             letter-spacing:-0.025em; color:#2F3D48; margin-bottom:28px;">
+        One model. Every industrial machine.
+      </h1>
+      <p class="a3" style="font-size:26px; line-height:1.5; color:#4A5C68; max-width:900px;">
+        ODIN is trained on real-world industrial operations. It generalizes across machine
+        types and is deployed machine-by-machine as capability matures.
+      </p>
+    </div>
+
+    <div class="a4" style="display:grid; grid-template-columns:1fr 52px 1fr 52px 1fr; align-items:center;">
+      <div style="background:#FAFAFB; padding:32px 36px; border:1px solid rgba(47,61,72,0.12);">
+        <p class="mono-sm" style="color:#FF371C; margin-bottom:16px;">INPUT</p>
+        <p style="font-size:40px; font-weight:400; line-height:1.1; color:#2F3D48; margin-bottom:20px;">Industry datasets</p>
+        <p style="font-size:18px; line-height:1.7; color:#4A5C68;">Logistics · Aggregates<br>Warehousing · Construction<br>Manufacturing</p>
+      </div>
+      <div style="display:flex; justify-content:center;"><span style="font-size:28px; color:#4A5C68;">→</span></div>
+      <div style="background:#2F3D48; padding:32px 36px;">
+        <p class="mono-sm" style="color:rgba(250,250,251,0.55); margin-bottom:16px;">FOUNDATION MODEL</p>
+        <p style="font-size:88px; font-weight:400; line-height:1.0; letter-spacing:-0.03em; color:#FAFAFB; margin-bottom:16px;">ODIN</p>
+        <p class="mono-sm" style="color:rgba(250,250,251,0.55); line-height:1.7;">Hive foundation model<br>for industrial Physical AI</p>
+      </div>
+      <div style="display:flex; justify-content:center;"><span style="font-size:28px; color:#4A5C68;">→</span></div>
+      <div style="background:#1E2E38; padding:32px 36px;">
+        <p class="mono-sm" style="color:rgba(250,250,251,0.55); margin-bottom:16px;">OUTPUT</p>
+        <p style="font-size:40px; font-weight:400; line-height:1.1; color:#FAFAFB; margin-bottom:20px;">Autonomous machines</p>
+        <p style="font-size:18px; line-height:1.7; color:rgba(250,250,251,0.65);">One model, every machine<br>Cross-task generalization</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft" style="position:absolute; left:0; right:0; bottom:0; padding:0 52px;">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#2F3D48;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#2F3D48;">07|13</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 08 ODIN COMPOSITION ══════════════════════════════════ -->
+<section data-screen-label="08 ODIN Composition" style="background:#E1EAED; color:#2F3D48;">
+
+  <div style="position:absolute; top:52px; left:52px; right:52px; bottom:52px;
+               display:flex; flex-direction:column; justify-content:space-between;">
+
+    <!-- header -->
+    <div>
+      <div class="a1" style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+        <span style="width:36px; height:2px; background:#2F3D48; flex-shrink:0;"></span>
+        <span class="mono-sm" style="color:#2F3D48;">ODIN · COMPOSITION</span>
+      </div>
+      <h1 class="a2" style="font-size:72px; font-weight:400; line-height:1.05;
+                             letter-spacing:-0.025em; color:#2F3D48;">
+        Two components becoming one silicon brain.
+      </h1>
+    </div>
+
+    <!-- diagram -->
+    <div class="a3" style="display:flex; align-items:stretch; gap:0;">
+
+      <!-- left: stacked input cards -->
+      <div style="display:flex; flex-direction:column; gap:10px; width:240px; flex-shrink:0; justify-content:center;">
+        <div style="background:#FAFAFB; padding:20px 24px; border:1px solid rgba(47,61,72,0.12);">
+          <p class="mono-sm" style="color:#4A5C68; margin-bottom:10px;">TEXT INPUT</p>
+          <p style="font-size:18px; line-height:1.5; color:#4A5C68; font-style:italic;">
+            "Please pick the pallet and move it to the loading bay."
+          </p>
+        </div>
+        <div style="background:#FAFAFB; padding:20px 24px; border:1px solid rgba(47,61,72,0.12);">
+          <p class="mono-sm" style="color:#4A5C68; margin-bottom:10px;">MACHINE STATE</p>
+          <p style="font-size:18px; line-height:1.6; color:#4A5C68;">Camera feeds · lidar · joint positions · velocity</p>
+        </div>
+      </div>
+
+      <!-- arrow -->
+      <div style="display:flex; align-items:center; padding:0 28px; flex-shrink:0;">
+        <span style="font-size:28px; color:#4A5C68;">→</span>
+      </div>
+
+      <!-- center: Huginn + Muninn side by side -->
+      <div style="display:grid; grid-template-columns:1fr 1px 1fr; flex:1;">
+        <!-- Huginn -->
+        <div style="background:#2F3D48; padding:32px 36px;">
+          <p style="font-size:16px; color:rgba(250,250,251,0.50); margin-bottom:20px; letter-spacing:0.04em;">Huginn · thought</p>
+          <p style="font-size:48px; font-weight:400; line-height:1.05; letter-spacing:-0.02em; color:#FAFAFB; margin-bottom:16px;">Perception &amp;<br>Understanding</p>
+          <p style="font-size:18px; color:rgba(250,250,251,0.65); margin-bottom:16px;">Sees and understands</p>
+          <p class="mono-sm" style="color:rgba(250,250,251,0.45); line-height:1.7;">Vision + Language<br>+ Fusion</p>
+        </div>
+        <!-- divider -->
+        <div style="background:rgba(250,250,251,0.12);"></div>
+        <!-- Muninn -->
+        <div style="background:#1E2E38; padding:32px 36px;">
+          <p style="font-size:16px; color:rgba(250,250,251,0.50); margin-bottom:20px; letter-spacing:0.04em;">Muninn · memory</p>
+          <p style="font-size:48px; font-weight:400; line-height:1.05; letter-spacing:-0.02em; color:#FAFAFB; margin-bottom:16px;">Action &amp;<br>Memory</p>
+          <p style="font-size:18px; color:rgba(250,250,251,0.65); margin-bottom:16px;">Acts and remembers</p>
+          <p class="mono-sm" style="color:rgba(250,250,251,0.45); line-height:1.7;">Policy + Diffusion<br>+ Execution</p>
+        </div>
+      </div>
+
+      <!-- arrow -->
+      <div style="display:flex; align-items:center; padding:0 28px; flex-shrink:0;">
+        <span style="font-size:28px; color:#4A5C68;">→</span>
+      </div>
+
+      <!-- right: output card -->
+      <div style="width:200px; flex-shrink:0; background:#2F3D48; padding:24px; display:flex; flex-direction:column; justify-content:center;">
+        <p class="mono-sm" style="color:rgba(250,250,251,0.50); margin-bottom:14px;">MACHINE CONTROL</p>
+        <p style="font-size:18px; line-height:1.6; color:rgba(250,250,251,0.80);">Continuous trajectories, drive, lift, navigate, adapt.</p>
+      </div>
+
+    </div>
+
+    <!-- bottom attribution -->
+    <p class="a4" style="font-size:20px; line-height:1.6; color:#4A5C68; font-style:italic;">
+      Named after Odin's two ravens in Norse mythology, <strong style="font-style:normal; color:#2F3D48;">Huginn</strong> (thought) and <strong style="font-style:normal; color:#2F3D48;">Muninn</strong> (memory), who fly across the world each day and return with what must be remembered.
+    </p>
+
+  </div>
+
+  <div class="ft" style="position:absolute; left:0; right:0; bottom:0; padding:0 52px;">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#2F3D48;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#2F3D48;">08|13</span>
+    </div>
+  </div>
+</section>
+<!-- ══ 09 DATA TABLE ══════════════════════════════════════════ -->
+<section class="ice" data-screen-label="09 Data Table">
+
+  <!-- two-col header -->
+  <div style="position:absolute; top:52px; left:52px; right:52px;
+               display:grid; grid-template-columns:1fr 1fr; gap:0 80px;">
+    <h1 class="a1" style="font-size:72px; font-weight:400; line-height:1.05;
+                           letter-spacing:-0.025em; color:#2F3D48;">
+      The silicon brain has<br>a different cost curve.
+    </h1>
+    <p class="a2" style="font-size:28px; line-height:1.55; color:#4A5C68; padding-top:4px;">
+      Silicon is cheaper to operate than carbon. Unlike the carbon brain, the silicon brain doesn't need sleep, its energy is abundant, and it gets better with every hour it runs. The more HIVE operates, the less human input it needs. That's not a projection, it's how the system is built.
+    </p>
+  </div>
+
+  <!-- table -->
+  <div class="a3" style="position:absolute; left:52px; right:52px; bottom:72px;">
+
+    <!-- header row -->
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+                border-top:1px solid rgba(47,61,72,0.22); padding:18px 0;">
+      <p class="mono-sm" style="color:#4A5C68;">SHARE OF MACHINE ACTIONS</p>
+      <p style="font-size:28px; font-weight:400; color:#2F3D48;">Today</p>
+      <p style="font-size:28px; font-weight:400; color:#2F3D48;">2027</p>
+      <p style="font-size:28px; font-weight:400; color:#2F3D48;">2029</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+                border-top:1px solid rgba(47,61,72,0.14); padding:22px 0;">
+      <p style="font-size:26px; color:#4A5C68;">Human (Carbon)</p>
+      <p style="font-size:26px; color:#2F3D48;">50%</p>
+      <p style="font-size:26px; color:#2F3D48;">10%</p>
+      <p style="font-size:26px; color:#2F3D48;">1%</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+                border-top:1px solid rgba(47,61,72,0.14); padding:22px 0;">
+      <p style="font-size:26px; color:#4A5C68;">Silicon</p>
+      <p style="font-size:26px; color:#2F3D48;">50%</p>
+      <p style="font-size:26px; color:#2F3D48;">90%</p>
+      <p style="font-size:26px; color:#2F3D48;">99%</p>
+    </div>
+
+    <!-- highlighted row -->
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+                background:#2F3D48; color:#FAFAFB;
+                padding:22px 28px; margin:0 -28px;">
+      <p style="font-size:26px;">Cost per machine/hr</p>
+      <p style="font-size:26px;">$20</p>
+      <p style="font-size:26px;">$5</p>
+      <p style="font-size:26px;">$0.50</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="ft">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#2F3D48;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#2F3D48;">09|13</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ 10 PROOF ═══════════════════════════════════════════════ -->
+<section data-screen-label="10 Proof" style="background:#FAFAFB; color:#2F3D48;">
+
+  <!-- content -->
+  <div style="position:absolute; top:52px; left:52px; right:52px; bottom:52px;
+               display:flex; flex-direction:column;">
+
+    <!-- headline -->
+    <h1 class="a1" style="font-size:88px; font-weight:400; line-height:1.05;
+                           letter-spacing:-0.025em; color:#2F3D48; max-width:1000px;">
+      Not a pilot. Not a proof of concept. Hive is running today,
+      on real sites, with real operators.
+    </h1>
+
+    <!-- subtext -->
+    <p class="a2" style="font-size:28px; line-height:1.5; color:#4A5C68;
+                          max-width:700px; margin-top:36px;">
+      With Veidekke and Telia: a quadruped robot and wheel loader operating together
+      at an active quarry and tunnel site, controlled from HQ 100km away over 5G.
+    </p>
+
+    <!-- client cases -->
+    <div class="a3" style="margin-top:auto;">
+      <p class="mono-sm" style="color:#4A5C68; margin-bottom:16px;">
+        DEPLOYED IN DEMANDING ENVIRONMENTS
+      </p>
+      <div style="height:1px; background:rgba(47,61,72,0.18); margin-bottom:24px;"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 48px;">
+
+        <div>
+          <p class="mono-sm" style="color:#2F3D48; margin-bottom:10px;">YARA · HERØYA</p>
+          <p style="font-size:20px; line-height:1.5; color:#4A5C68;">
+            Supervised Physical AI wheel loaders moving fertilizer inside
+            one of Europe's largest ammonia facilities.</p>
+        </div>
+
+        <div>
+          <p class="mono-sm" style="color:#2F3D48; margin-bottom:10px;">ST GOBAIN · WAREHOUSE TO YARD</p>
+          <p style="font-size:20px; line-height:1.5; color:#4A5C68;">
+            Supervised Physical AI Counterbalanced carrying wooden pallets
+            between Yard and Warehouse to stack 5 high.</p>
+        </div>
+
+        <div>
+          <p class="mono-sm" style="color:#2F3D48; margin-bottom:10px;">STENA RECYCLING</p>
+          <p style="font-size:20px; line-height:1.5; color:#4A5C68;">
+            Proofpoint for operating in a brownfield complex environment with storage
+            at height and indoor/outdoor operation with narrow aisles.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="ft ft-custom-ice" style="position:absolute;">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#2F3D48;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#2F3D48;">10|13</span>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ 11 FOUR DEPLOYMENTS ══════════════════════════════════ -->
+<section data-screen-label="11 Deployments" style="background:#FAFAFB; color:#2F3D48;">
+
+  <!-- flex column: space-between headline and cards -->
+  <div style="position:absolute; top:52px; left:52px; right:52px; bottom:52px;
+               display:flex; flex-direction:column; justify-content:space-between;">
+
+    <h1 class="a1" style="font-size:80px; font-weight:400; line-height:1.05;
+                           letter-spacing:-0.025em; color:#2F3D48; max-width:1208px;">
+      Four selected live deployments. Real customers. Real production. Real operational data.
+    </h1>
+
+  <!-- cards wrapper — flex-1 centers cards vertically in remaining space -->
+  <div style="flex:1; display:flex; align-items:center;">
+  <div class="a2" style="width:100%; display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:0 20px;">
+
+    <!-- Card 1 — Yara -->
+    <div style="background:#EEF3F6; display:flex; align-items:stretch; overflow:hidden;">
+      <div style="width:160px; flex-shrink:0; overflow:hidden; position:relative;">
+        <video autoplay muted loop playsinline disablepictureinpicture
+               style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
+          <source src="../../uploads/yara.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div style="flex: 1; padding: 16px 16px 12px; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 20px">
+          <svg width="15" height="10" viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M0 5L2.88675 -3.18218e-07H11.8025L14.6892 5L11.8025 10H2.88675L0 5Z" fill="#FF371C"/></svg>
+          <span style="font-size:22px; font-weight:400; color:#2F3D48;">Yara</span>
+        </div>
+        <p class="mono-sm" style="color: #4A5C68; line-height: 1.1; font-size: 14px; letter-spacing: 0px">FEEDING THE WORLD</p>
+      </div>
+    </div>
+
+    <!-- Card 2 — Veidekke -->
+    <div style="background:#EEF3F6; display:flex; align-items:stretch; overflow:hidden;">
+      <div style="width:160px; flex-shrink:0; overflow:hidden; position:relative;">
+        <video autoplay muted loop playsinline disablepictureinpicture
+               style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
+          <source src="../../uploads/veidekke.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div style="flex: 1; padding: 16px 16px 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 0px">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="15" height="10" viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M0 5L2.88675 -3.18218e-07H11.8025L14.6892 5L11.8025 10H2.88675L0 5Z" fill="#FF371C"/></svg>
+          <span style="font-size: 20px; font-weight: 400; color: #2F3D48">Veidekke</span>
+        </div>
+        <p class="mono-sm" style="color: #4A5C68; line-height: 1.1; font-size: 14px; letter-spacing: 0px">BUILDING CRITICAL<br>INFRASTRUCTURE</p>
+      </div>
+    </div>
+
+    <!-- Card 3 — Optimera / Saint Gobain -->
+    <div style="background:#EEF3F6; display:flex; align-items:stretch; overflow:hidden;">
+      <div style="width:160px; flex-shrink:0; overflow:hidden; position:relative;">
+        <video autoplay muted loop playsinline disablepictureinpicture
+               style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
+          <source src="../../uploads/optimera-small.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div style="flex: 1; padding: 16px 16px 12px; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="15" height="10" viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M0 5L2.88675 -3.18218e-07H11.8025L14.6892 5L11.8025 10H2.88675L0 5Z" fill="#FF371C"/></svg>
+          <span style="font-size: 20px; font-weight: 400; color: #2F3D48">Optimera · Saint Gobain</span>
+        </div>
+        <p class="mono-sm" style="color: #4A5C68; line-height: 1.1; font-size: 14px; letter-spacing: 0px">MOVING THE WORLDS GOODS</p>
+      </div>
+    </div>
+
+    <!-- Card 4 — Stena Recycling -->
+    <div style="background:#EEF3F6; display:flex; align-items:stretch; overflow:hidden;">
+      <div style="width:160px; flex-shrink:0; overflow:hidden; position:relative;">
+        <video autoplay muted loop playsinline disablepictureinpicture
+               style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;">
+          <source src="../../uploads/stena-small.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div style="flex: 1; padding: 16px 16px 12px; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="15" height="10" viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M0 5L2.88675 -3.18218e-07H11.8025L14.6892 5L11.8025 10H2.88675L0 5Z" fill="#FF371C"/></svg>
+          <span style="font-size: 20px; font-weight: 400; color: #2F3D48">Stena Recycling</span>
+        </div>
+        <p class="mono-sm" style="color: #4A5C68; line-height: 1.1; font-size: 13px; letter-spacing: 0px">HANDLING THE WORLD'S WASTE</p>
+      </div>
+    </div>
+
+  </div><!-- end cards grid -->
+  </div><!-- end cards wrapper -->
+
+  </div><!-- end flex column -->
+
+  <!-- footer -->
+  <div class="ft ft-custom-ice" style="position:absolute;">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red" style="font-size: 14px; letter-spacing: 1px">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color: #2F3D48; letter-spacing: 0px; font-size: 14px">CONFIDENTIAL</span>
+      <span class="mono" style="color: #2F3D48; letter-spacing: 0px; font-size: 14px">11|13</span>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ 12 YOUR FULL FLEET ══════════════════════════════════ -->
+<section data-screen-label="12 Your Full Fleet" style="background:#E1EAED; color:#2F3D48;">
+
+  <div style="position:absolute; top:52px; left:52px; right:52px; bottom:52px;
+               display:flex; flex-direction:column; justify-content:space-between;">
+
+    <!-- header -->
+    <div>
+      <div class="a1" style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
+        <span style="width:36px; height:2px; background:#2F3D48; flex-shrink:0;"></span>
+        <span class="mono-sm" style="color:#2F3D48;">NEXT STEP — YOUR FULL FLEET</span>
+      </div>
+      <h1 class="a2" style="font-size:72px; font-weight:400; line-height:1.05;
+                             letter-spacing:-0.025em; color:#2F3D48; margin-bottom:20px;">
+        HIVE, your <span style="color:#4A5C68;">end-to-end physical AI partner</span>
+      </h1>
+      <p class="a3" style="font-size:26px; line-height:1.45; color:#4A5C68;">
+        Every machine you run supported by the same system.
+      </p>
+    </div>
+
+    <!-- three cards -->
+    <div class="a4" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 20px;">
+
+      <!-- Card 01 -->
+      <div style="background:#FAFAFB; display:flex; flex-direction:column; overflow:hidden;">
+        <div style="height:240px; overflow:hidden; flex-shrink:0;">
+          <img src="../../uploads/silicon brain bg.png" alt="" style="width:100%; height:100%; object-fit:cover; object-position:center;">
+        </div>
+        <div style="padding:24px 28px 28px; flex:1;">
+          <p class="mono-sm" style="color:#4A5C68; margin-bottom:12px;">01</p>
+          <p style="font-size:28px; font-weight:400; line-height:1.2; color:#2F3D48; margin-bottom:14px;">Selected machines</p>
+          <p style="font-size:18px; line-height:1.6; color:#4A5C68;">
+            Supervised-autonomy across selected volume-oriented machine types and brands.
+            Supporting logistics, industrial production, and construction operations.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 02 -->
+      <div style="background:#FAFAFB; display:flex; flex-direction:column; overflow:hidden;">
+        <div style="height:240px; overflow:hidden; flex-shrink:0;">
+          <img src="../../uploads/silicon brain bg.png" alt="" style="width:100%; height:100%; object-fit:cover; object-position:20% center;">
+        </div>
+        <div style="padding:24px 28px 28px; flex:1;">
+          <p class="mono-sm" style="color:#4A5C68; margin-bottom:12px;">02</p>
+          <p style="font-size:28px; font-weight:400; line-height:1.2; color:#2F3D48; margin-bottom:14px;">Full fleet of material handling equipment</p>
+          <p style="font-size:18px; line-height:1.6; color:#4A5C68;">
+            Autonomy extending across every class and brand in your operation.
+            Enabling end-to-end material handling operations.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 03 -->
+      <div style="background:#FAFAFB; display:flex; flex-direction:column; overflow:hidden;">
+        <div style="height:240px; overflow:hidden; flex-shrink:0;">
+          <img src="../../uploads/silicon brain bg.png" alt="" style="width:100%; height:100%; object-fit:cover; object-position:80% center;">
+        </div>
+        <div style="padding:24px 28px 28px; flex:1;">
+          <p class="mono-sm" style="color:#4A5C68; margin-bottom:12px;">03</p>
+          <p style="font-size:28px; font-weight:400; line-height:1.2; color:#2F3D48; margin-bottom:14px;">New robots entering the market</p>
+          <p style="font-size:18px; line-height:1.6; color:#4A5C68;">
+            As humanoids and inspection robots reach the market, the Hive platform is ready
+            to support them end-to-end, using the same interface and operating system.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- timeline -->
+    <div class="a5">
+      <!-- dots + line -->
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; position:relative; margin-bottom:10px;">
+        <!-- connecting line -->
+        <div style="position:absolute; top:6px; left:calc(16.67%); right:calc(16.67%); height:1px; background:rgba(47,61,72,0.25);"></div>
+        <!-- dots -->
+        <div style="display:flex; justify-content:center;">
+          <div style="width:13px; height:13px; background:#2F3D48; border-radius:50%; position:relative; z-index:1;"></div>
+        </div>
+        <div style="display:flex; justify-content:center;">
+          <div style="width:13px; height:13px; background:#2F3D48; border-radius:50%; position:relative; z-index:1; opacity:0.55;"></div>
+        </div>
+        <div style="display:flex; justify-content:center;">
+          <div style="width:13px; height:13px; background:#2F3D48; border-radius:50%; position:relative; z-index:1; opacity:0.30;"></div>
+        </div>
+      </div>
+      <!-- labels -->
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center;">
+        <div><p class="mono-sm" style="color:#2F3D48;">TODAY</p><p style="font-size:16px; color:#4A5C68; margin-top:4px;">Selected machines in customer operations</p></div>
+        <div><p class="mono-sm" style="color:#4A5C68;">SHORT-TERM</p><p style="font-size:16px; color:#4A5C68; margin-top:4px;">Full material handling fleet</p></div>
+        <div><p class="mono-sm" style="color:#4A5C68;">MID-TERM</p><p style="font-size:16px; color:#4A5C68; margin-top:4px;">End-to-end physical AI partner</p></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ft" style="position:absolute; left:0; right:0; bottom:0; padding:0 52px;">
+    <img src="../../assets/logo-symbol-navy.svg" height="22" alt="HIVE">
+    <span class="mono red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#2F3D48;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#2F3D48;">12|13</span>
+    </div>
+  </div>
+</section>
+<!-- ══ 13 VISION / CLOSING ════════════════════════════════════ -->
+<section data-screen-label="13 Vision" style="background:#1F2E38;">
+
+  <!-- full-bleed video background -->
+  <video autoplay muted loop playsinline disablepictureinpicture
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+                object-position:center;display:block;z-index:0;">
+    <source src="../../uploads/Cloud (1).mp4" type="video/mp4">
+  </video>
+  <!-- dark overlay so text stays legible -->
+  <div style="position:absolute;inset:0;z-index:1;background:rgba(20,32,40,0.62);"></div>
+
+  <!-- content -->
+  <div style="position:absolute; top:52px; left:52px; right:52px; bottom:52px;
+               display:flex; flex-direction:column; z-index:2;">
+
+    <!-- massive headline -->
+    <h1 class="a1" style="font-size:168px; font-weight:400; line-height:0.95;
+                           letter-spacing:-0.035em; color:#FAFAFB; margin-bottom:auto;">
+      Unlocking the next era<br>of physical labour
+    </h1>
+
+    <!-- 3-col timeline -->
+    <div class="a2" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 64px; margin-bottom:48px;">
+      <p class="mono-sm" style="color:rgba(250,250,251,0.45); line-height:1.7;">
+        2020–2025: PROVING OPERATIONAL CAPABILITY IN THE HARDEST ENVIRONMENTS — TUNNELS, QUARRIES, ROADS.
+      </p>
+      <p class="mono-sm" style="color:rgba(250,250,251,0.45); line-height:1.7;">
+        2026: PUBLIC LAUNCH, US EXPANSION. THE INTELLIGENCE PLATFORM FOR PHYSICAL LABOUR.
+      </p>
+      <p class="mono-sm" style="color:rgba(250,250,251,0.45); line-height:1.7;">
+        2027–2030: CONSTRUCTION → MINING → LOGISTICS → INFRASTRUCTURE.
+      </p>
+    </div>
+
+    <!-- bottom: tagline + contact -->
+    <div class="a3" style="display:grid; grid-template-columns:1fr 1fr; gap:0 80px;">
+      <p style="font-size:36px; line-height:1.4; color:#FAFAFB;">
+        The carbon workforce is falling behind. Silicon capability is ready.
+        HIVE puts it to work.
+      </p>
+      <div style="font-size:26px; line-height:1.8; color:rgba(250,250,251,0.70);">
+        <p style="font-weight:400; color:#FAFAFB;">Christoffer Jørgenvåg</p>
+        <p>Founder &amp; CEO<br>HIVE</p>
+        <p style="margin-top:12px;">+47 000 00 000<br>christoffer.jorgenvag@hiveautonomy.no</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- footer -->
+  <div class="ft ft-custom-dark" style="position:absolute;z-index:2;">
+    <img src="../../assets/logo-symbol-white.svg" height="22" alt="HIVE">
+    <span class="mono" style="color:#FAFAFB;">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <div style="display:flex; gap:48px;">
+      <span class="mono" style="color:#FAFAFB;">CONFIDENTIAL</span>
+      <span class="mono" style="color:#FAFAFB;">13|13</span>
+    </div>
+  </div>
+</section>
+
+
+</deck-stage>
+</body>
+</html>
+
+<style id="__om-edit-overrides">
+[data-om-id="452a83df:55"] { width: 904px !important }
+[data-om-id="452a83df:55"] { width: 941px !important }
+[data-om-id="452a83df:55"] { width: 1200px !important }
+[data-om-id="452a83df:55"] { width: 1203px !important }
+</style>

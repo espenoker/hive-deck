@@ -1,0 +1,50 @@
+<!-- @dsCard group="Components" viewport="700x200" name="Slide Footer" subtitle="Always matches surface mode. Full opacity. Height 52px. No red on dark." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-mono); display: flex; flex-direction: column; gap: 0; background: var(--white); }
+
+  .slide { flex: 1; display: flex; flex-direction: column; padding: 18px 24px 0; box-sizing: border-box; }
+  .slide-light { background: var(--slide-ice); color: var(--navy); }
+  .slide-dark  { background: var(--navy);      color: var(--white-ice); }
+  .slide-label { font-size: 10px; letter-spacing: var(--tracking-label); text-transform: uppercase; opacity: 0.5; margin-bottom: 8px; }
+  .slide-body  { font-family: var(--font-display); font-size: 22px; line-height: var(--leading-snug); letter-spacing: var(--tracking-display); }
+
+  .ft { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-size: 12px; letter-spacing: var(--tracking-label); text-transform: uppercase; box-sizing: border-box; }
+  .ft-light { background: var(--slide-ice); color: var(--navy);      border-top: 1px solid rgba(47,61,72,0.18); }
+  .ft-dark  { background: var(--navy);      color: var(--white-ice); border-top: 1px solid rgba(250,250,251,0.14); }
+
+  .ft-center { color: var(--red); }
+  .ft-center-dark { color: var(--white-ice); } /* no red on dark */
+  .ft-right { opacity: 1; } /* always full opacity */
+  .logo { display:inline-block; width:16px; height:12px; background: currentColor; clip-path: polygon(0 0,100% 0,100% 40%,55% 40%,55% 60%,100% 60%,100% 100%,0 100%,0 60%,45% 60%,45% 40%,0 40%); }
+</style>
+</head>
+<body>
+  <div style="display:flex;flex:1;">
+    <div class="slide slide-light" style="flex:1;border-right:1px solid rgba(47,61,72,0.10);">
+      <span class="slide-label">[ LIGHT SURFACE ]</span>
+      <span class="slide-body">One control room.</span>
+    </div>
+    <div class="slide slide-dark" style="flex:1;">
+      <span class="slide-label">[ DARK SURFACE ]</span>
+      <span class="slide-body">Limitless reach.</span>
+    </div>
+  </div>
+  <div style="display:flex;">
+    <div class="ft ft-light" style="flex:1;border-right:1px solid rgba(47,61,72,0.10);">
+      <span class="logo"></span>
+      <span class="ft-center">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+      <span class="ft-right">01|10</span>
+    </div>
+    <div class="ft ft-dark" style="flex:1;">
+      <span class="logo"></span>
+      <span class="ft-center-dark">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+      <span class="ft-right">02|10</span>
+    </div>
+  </div>
+</body>
+</html>

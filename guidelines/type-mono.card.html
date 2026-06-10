@@ -1,0 +1,35 @@
+<!-- @dsCard group="Type" viewport="700x220" name="IBM Plex Mono — Labels" subtitle="Uppercase, tracked 0.10em, [bracketed]. ss03 on. Red on light only." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-mono); display: flex; }
+  .half { flex: 1; padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; }
+  .light { background: var(--white-ice); color: var(--navy); }
+  .dark  { background: var(--navy);      color: var(--white-ice); }
+  .meta  { font-size: 10px; letter-spacing: var(--tracking-label); text-transform: uppercase; opacity: 0.5; margin-bottom: 4px; }
+  .lab   { font-size: 13px; letter-spacing: var(--tracking-label); text-transform: uppercase; line-height: var(--leading-mono); }
+  .red   { color: var(--red); }
+  .white { color: var(--white-ice); }
+  .rule  { font-size: 10px; letter-spacing: var(--tracking-label); text-transform: uppercase; margin-top: auto; opacity: 0.45; border-top: 1px solid currentColor; padding-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="half light">
+    <div class="meta">Light surface — red label OK</div>
+    <span class="lab red">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <span class="lab">LOGO LOCKUP · DARK NAVY ON ICE</span>
+    <span class="lab" style="color:var(--text-muted)">PANTONE 7546 C — 47/61/72 — #2F3D48</span>
+    <span class="rule">Red accent: light surfaces only</span>
+  </div>
+  <div class="half dark">
+    <div class="meta">Dark surface — use white, not red</div>
+    <span class="lab white">[INDUSTRIAL MACHINE INTELLIGENCE]</span>
+    <span class="lab white">LOGO LOCKUP · WHITE ON NAVY</span>
+    <span class="lab" style="color:var(--text-muted)">CONFIDENTIAL · 01|10</span>
+    <span class="rule">No red on dark — --text-accent → white</span>
+  </div>
+</body>
+</html>

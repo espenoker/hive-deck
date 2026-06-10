@@ -1,0 +1,18 @@
+<!-- @dsCard group="Brand" viewport="700x220" name="Photography" subtitle="Cool, ice-blue, precise. Machines as digital twins. Evidence of work." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-mono); background: var(--navy); display: flex; gap: 2px; }
+  .img { flex: 1; height: 220px; background-size: cover; background-position: center; position: relative; }
+  .cap { position: absolute; left: 12px; bottom: 12px; font-size: 10px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--white-ice); }
+  .tint { position:absolute; inset:0; background: linear-gradient(transparent 40%, rgba(31,61,72,0.65)); }
+</style>
+</head>
+<body>
+  <div class="img" style="background-image:url('../assets/img/control-room.png')"><div class="tint"></div><span class="cap">Machine · digital twin</span></div>
+  <div class="img" style="background-image:url('../assets/img/fleet.png')"><div class="tint"></div><span class="cap">Fleet · coordination in motion</span></div>
+</body>
+</html>

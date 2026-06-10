@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1027.81 203.21">
+  <defs>
+    
+  </defs>
+  <g id="LOGO">
+    <g id="LOGO-2" data-name="LOGO">
+      <g id="TYPE">
+        <path class="cls-1" d="M515.81,119.82h-93.92v83.39h-40.7V0h40.7v83.39h93.92V0h40.7v203.21h-40.7v-83.39Z"></path>
+        <path class="cls-1" d="M597.49,0h40.7v203.21h-40.7V0Z"></path>
+        <path class="cls-1" d="M660.67,0h44.4l52.65,158.24h.85L810.94,0h42.69l-75.71,203.21h-41.84L660.67,0Z"></path>
+        <path class="cls-1" d="M875.83,0h151.7v35.01h-111v48.38h102.74v35.58h-102.74v48.67h111.28v35.58h-151.98V0Z"></path>
+      </g>
+      <g id="SYMBOL">
+        <path class="cls-1" d="M59.58,83.13h156.44v36.95H59.58v-36.95Z"></path>
+        <polygon class="cls-1" points="110.34 166.26 110.34 203.2 48.14 203.2 0 120.08 59.54 120.08 59.54 166.26 110.34 166.26"></polygon>
+        <polygon class="cls-1" points="110.34 0 110.34 36.95 59.58 36.95 59.58 83.13 0 83.13 48.14 0 110.34 0"></polygon>
+        <polygon class="cls-1" points="276.1 120.08 227.96 203.2 165.76 203.2 165.76 166.26 216.02 166.26 216.02 120.08 276.1 120.08"></polygon>
+        <polygon class="cls-1" points="216.02 83.13 216.02 36.95 165.76 36.95 165.76 0 227.96 0 276.1 83.13 216.02 83.13"></polygon>
+      </g>
+    </g>
+  </g>
+</svg>

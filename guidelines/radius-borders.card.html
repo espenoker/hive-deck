@@ -1,0 +1,25 @@
+<!-- @dsCard group="Spacing" viewport="700x180" name="Corners, borders & elevation" subtitle="Sharp by default. Hairline borders over soft shadows." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-mono); background: var(--white-ice); color: var(--navy); padding: 22px 28px; box-sizing: border-box; display: flex; gap: 22px; align-items: center; }
+  .item { display:flex; flex-direction: column; gap: 10px; align-items: center; }
+  .box { width: 96px; height: 80px; background: var(--light-blue-ice); }
+  .hair { border: 1px solid var(--border); }
+  .thick { border: 2px solid var(--navy); }
+  .pop { box-shadow: var(--shadow-pop); background: var(--white); }
+  .pill { border-radius: var(--radius-pill); width: 80px; }
+  .lbl { font-size: 10px; color: var(--text-muted); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="item"><div class="box"></div><span class="lbl">Radius 0</span></div>
+  <div class="item"><div class="box hair"></div><span class="lbl">Hairline 1px</span></div>
+  <div class="item"><div class="box thick"></div><span class="lbl">Strong 2px</span></div>
+  <div class="item"><div class="box pop"></div><span class="lbl">Dialog pop</span></div>
+  <div class="item"><div class="box pill" style="height:36px;background:var(--navy)"></div><span class="lbl">Pill · dots only</span></div>
+</body>
+</html>
